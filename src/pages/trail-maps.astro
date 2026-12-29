@@ -1,0 +1,279 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Closing from "../components/Closing.astro";
+
+const features = [
+  {
+    title: "Easy to choose a walk",
+    text: "Visitors pick a trail and see its length, climb, surface and rules, such as whether dogs are welcome."
+  },
+  {
+    title: "Works on a phone",
+    text: "Large buttons, readable labels, and a page built for people standing at the trailhead."
+  },
+  {
+    title: "Readable for more people",
+    text: "Every trail is also described in words, with a high-contrast view of the map."
+  },
+  {
+    title: "No visitor tracking",
+    text: "No accounts, ads or tracking tools on the map page."
+  }
+];
+
+const steps = [
+  {
+    title: "Send us the link",
+    text: "We look at your current map and tell you whether it is affected and what we would need from you."
+  },
+  {
+    title: "Agree on the work and the price",
+    text: "You get the scope and a fixed price in writing before anything starts."
+  },
+  {
+    title: "Check it with us",
+    text: "We build the new map from your trail data. You check names, distances and rules before it goes public."
+  },
+  {
+    title: "Replace the old link",
+    text: "The new map goes on your website, and you keep a copy of the files."
+  }
+];
+
+const questions = [
+  {
+    q: "How do we know if our map is affected?",
+    a: "Look at the map's web address. If it contains “webappviewer”, it was probably made with Web AppBuilder. You can also send us the link and we will check."
+  },
+  {
+    q: "Can we do this ourselves?",
+    a: "Yes. Esri recommends its newer tool, Experience Builder. If someone on your team already knows ArcGIS, that may be the simplest choice."
+  },
+  {
+    q: "What do you need from us?",
+    a: "The link to your current map, your trail data if you have it, and one person who can confirm that the details are right."
+  },
+  {
+    q: "Is the map a substitute for trail signs or safety advice?",
+    a: "No. It helps visitors plan. Closures, conditions and safety notices stay your organization's responsibility."
+  }
+];
+---
+
+<BaseLayout
+  title="Trail map replacement for small groups · Kivanta Studio"
+  description="Esri's Web AppBuilder maps are due to stop working in 2027. We rebuild trail and preserve maps for small towns, land trusts and trail groups."
+  image="/images/og/trail-maps.png"
+  contactHref="#contact"
+>
+  <div class="page">
+    <header>
+      <h1>A new trail map before the old one stops working</h1>
+      <p class="lead">
+        We rebuild trail and preserve maps for small towns, land trusts and
+        trail groups in the United States.
+      </p>
+      <a class="button" href="#contact">Ask about your map</a>
+    </header>
+
+    <figure>
+      <img
+        src="/images/trail-maps/alder-hollow-sample.webp"
+        width="1440"
+        height="900"
+        alt="Sample trail map with four marked trails, a trail list with distances, and filters for easy walks, loops and dogs."
+      />
+      <figcaption>
+        A sample we made for this page. Alder Hollow Preserve is not a real place.
+      </figcaption>
+    </figure>
+
+    <section aria-labelledby="why">
+      <h2 id="why">What is changing</h2>
+      <div class="body">
+        <p>
+          Many public trail maps were made with ArcGIS Web AppBuilder. Esri, the
+          company behind it, is retiring the tool. For ArcGIS Online, it lists
+          the last quarter of 2026 as the end of updates to existing maps, and
+          the second quarter of 2027 as when they stop working.
+        </p>
+        <p>
+          <a href="https://doc.arcgis.com/en/web-appbuilder/latest/create-apps/wab-retirement.htm">
+            Read Esri's retirement notice</a>. Kivanta Studio is not affiliated with Esri.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="get">
+      <h2 id="get">What visitors get</h2>
+      <dl class="body">
+        {features.map((item) => (
+          <div>
+            <dt>{item.title}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <ol class="body">
+        {steps.map((item) => (
+          <li>
+            <strong>{item.title}</strong>
+            <span>{item.text}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="who">
+      <h2 id="who">Who does the work</h2>
+      <div class="body">
+        <p>
+          Kivanta Studio makes <a href="https://fernmaps.com/">Fern Maps</a>, an
+          app that shows your position on official maps. This trail map service
+          is new, so the example above is our own sample and not client work.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="questions">
+      <h2 id="questions">Common questions</h2>
+      <dl class="body">
+        {questions.map((item) => (
+          <div>
+            <dt>{item.q}</dt>
+            <dd>{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+
+  <Closing
+    label="TRAIL MAPS"
+    heading={["Send us the", "link to your map"]}
+    text="Tell us the name of your organization and paste the map's address. We will reply with what we see and what a replacement would involve."
+    cta="Ask about your map"
+    subject="Our trail map"
+  />
+</BaseLayout>
+
+<style>
+  .page {
+    width: min(var(--container), calc(100% - 64px));
+    margin: 0 auto;
+    padding: clamp(56px, 8vw, 104px) 0 clamp(64px, 8vw, 112px);
+  }
+
+  h1 {
+    max-width: 13em;
+    margin: 0;
+    font-size: clamp(2.35rem, 5.4vw, 4.6rem);
+    font-weight: 560;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 34em;
+    margin: 24px 0 28px;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  figure {
+    margin: clamp(40px, 6vw, 72px) 0 0;
+  }
+
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+  }
+
+  figcaption {
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  section {
+    margin-top: clamp(48px, 6vw, 80px);
+    padding-top: clamp(32px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    gap: 20px clamp(32px, 6vw, 88px);
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 560;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  .body {
+    max-width: 44em;
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .body p {
+    margin: 0 0 14px;
+    color: var(--text-secondary);
+  }
+
+  .body a {
+    color: var(--accent);
+  }
+
+  dl div,
+  li {
+    padding: 0 0 22px;
+  }
+
+  dt,
+  li strong {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+  }
+
+  ol {
+    padding-left: 1.4em;
+  }
+
+  li::marker {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  li span {
+    margin-top: 4px;
+    display: block;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 820px) {
+    .page {
+      width: calc(100% - 32px);
+    }
+
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

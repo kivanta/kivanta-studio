@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import WebsitesHero from "../components/WebsitesHero.astro";
+import SelectedWork from "../components/SelectedWork.astro";
+import Services from "../components/Services.astro";
+import About from "../components/About.astro";
+import Closing from "../components/Closing.astro";
+---
+
+<BaseLayout
+  title="Websites for service businesses · Kivanta Studio"
+  description="Kivanta Studio designs and builds websites for service businesses, including new sites, redesigns, and small web applications."
+  contactHref="#contact"
+>
+  <WebsitesHero />
+  <SelectedWork />
+  <Services />
+  <About />
+  <Closing
+    label="START A PROJECT"
+    heading={["Have something", "worth making real?"]}
+    text="Include the type of business, what you need the website to do, and an approximate timeline."
+    cta="Start a project"
+    subject="Project inquiry"
+  />
+</BaseLayout>
