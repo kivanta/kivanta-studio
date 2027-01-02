@@ -25,7 +25,7 @@ export const products: Product[] = [
     kind: "MOBILE APP",
     status: FERN_MAPS_PLAY_URL
       ? "iPhone, iPad and Android"
-      : "On the App Store. Android is in testing",
+      : "On the App Store, not yet in the EU. Android is in testing",
     summary:
       "Open official GeoPDF maps on your phone and see where you are on them, even without an internet connection.",
     points: [
