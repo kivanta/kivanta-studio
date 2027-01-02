@@ -1,8 +1,15 @@
 import type { APIRoute } from "astro";
 
 // Add a page here when it is finished and should appear in search.
-// The Journal stays out until it has a real article.
-const pages = ["/", "/trail-maps/", "/websites/", "/privacy/"];
+const pages = [
+  "/",
+  "/trail-maps/",
+  "/trail-maps/sample/",
+  "/guides/",
+  "/guides/move-trail-map-off-web-appbuilder/",
+  "/guides/avenza-map-store-alternatives/",
+  "/guides/interactive-trail-map-without-arcgis/"
+];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = pages
