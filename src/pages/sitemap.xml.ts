@@ -8,7 +8,8 @@ const pages = [
   "/guides/",
   "/guides/move-trail-map-off-web-appbuilder/",
   "/guides/avenza-map-store-alternatives/",
-  "/guides/interactive-trail-map-without-arcgis/"
+  "/guides/interactive-trail-map-without-arcgis/",
+  "/guides/gpx-file-to-interactive-map/"
 ];
 
 export const GET: APIRoute = ({ site }) => {
