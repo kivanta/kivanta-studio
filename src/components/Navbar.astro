@@ -1,7 +1,9 @@
 ---
+const { contactHref = "/#contact" } = Astro.props;
+
 const navLinks = [
-  { label: "Work", href: "/#work" },
-  { label: "Services", href: "/#services" },
+  { label: "Products", href: "/#products" },
+  { label: "Trail maps", href: "/trail-maps/" },
   { label: "About", href: "/#about" }
 ];
 ---
@@ -23,8 +25,8 @@ const navLinks = [
           }
         </div>
 
-        <a class="nav-cta" href="/#contact">
-          Discuss your project
+        <a class="nav-cta" href={contactHref}>
+          Get in touch
         </a>
       </div>
 
@@ -81,8 +83,8 @@ const navLinks = [
             ))
           }
 
-          <a class="mobile-cta" href="/#contact">
-            Discuss your project
+          <a class="mobile-cta" href={contactHref}>
+            Get in touch
           </a>
         </div>
       </details>
