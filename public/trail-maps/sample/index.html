@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample trail map: Alder Hollow, a made-up place | Kivanta Studio</title>
+<meta name="description" content="A sample visitor trail map by Kivanta Studio, for a made-up preserve. Pick a trail to see its length, climb, surface and written directions.">
+<link rel="canonical" href="https://kivantastudio.com/trail-maps/sample/">
+<script>if(location.hash==='#light')document.documentElement.dataset.theme='light';if(self!==top)document.documentElement.dataset.embed=''</script>
+<style>
+@font-face{font-family:Overpass;src:url(/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13201a);--ink:light-dark(#14251c,#eef4e8);--soft:light-dark(#4c5f53,#b4c4b6);--head:light-dark(#1f3a2e,#0c1611);--land:light-dark(#dfe9c9,#22372b);--wood:light-dark(#c3d8a8,#2b4735);--con:light-dark(#a58d5c,#6d7a58);--water:light-dark(#4f9fc4,#3f86a8);--line:light-dark(#c9d3c4,#39503f);--halo:light-dark(#fff,#0c1611);--pick:light-dark(#fff3d6,#2f3d22);
+--t0:light-dark(#c2410c,#ff9a5c);--t1:light-dark(#1d4ed8,#8fb4ff);--t2:light-dark(#86198f,#f09bff);--t3:light-dark(#111,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body.hc{--land:light-dark(#fff,#000);--wood:light-dark(#fff,#000);--con:light-dark(#999,#666);--water:light-dark(#005b8c,#7fd4ff);--halo:light-dark(#fff,#000)}
+*{box-sizing:border-box;min-width:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff;padding:18px max(4vw,16px)}
+h1{font-size:clamp(30px,4.5vw,44px);line-height:1.05;margin:0;font-weight:800}header p{margin:6px 0 0;max-width:68ch}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+#mapbox{position:relative;background:var(--land)}
+svg{display:block;width:100%}#map{aspect-ratio:1000/720;touch-action:pan-y pinch-zoom;cursor:grab}
+.tools{position:absolute;right:12px;top:12px;display:grid;gap:6px;justify-items:end}
+button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px;min-height:44px;min-width:44px;padding:8px 14px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--t1);outline-offset:2px}
+button[aria-pressed=true]{background:var(--head);color:#fff;border-color:var(--head)}
+aside{padding:16px max(2vw,16px)}.f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#list button{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 8px}
+#list button[aria-pressed=true]{background:var(--pick);color:var(--ink)}#list small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+#pan{display:flex;gap:6px}#count{margin:0 0 10px;color:var(--soft);font-size:16px}
+.sw{height:0;border-top:6px solid}
+.band{padding:28px max(4vw,16px)}.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;border-top:1px solid var(--line)}
+h2{font-size:28px;line-height:1.1;margin:0 0 10px}h3{font-size:18px;margin:18px 0 4px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0}dt{color:var(--soft)}dd{margin:0;font-weight:600}
+ol{padding-left:22px;margin:0;max-width:66ch}li{margin:6px 0}#prof{height:170px}
+#map.small.far .minor{display:none}#map.small .off{stroke-width:7}#map.small .offh{stroke-width:9}
+text{font-family:Overpass,"Segoe UI",sans-serif;fill:var(--ink)}#map text{font-size:var(--fs,17px);font-weight:600;paint-order:stroke;stroke:var(--halo);stroke-width:5px;stroke-linejoin:round}
+footer{background:var(--head);color:#fff}footer a{color:#fff;display:inline-block;padding:10px 0}footer p{max-width:70ch;margin:0 0 8px}
+@media(max-width:820px){main,.det{grid-template-columns:minmax(0,1fr)}.tools{position:static;display:flex;flex-wrap:wrap;padding:8px 16px;background:var(--bg)}}
+[data-embed] header{padding-block:14px}[data-embed] h1{font-size:32px}[data-embed] footer{display:none}
+</style></head><body>
+<header><h1>Alder Hollow Preserve</h1><p>Four marked trails, one parking area. Open dawn to dusk. Sample map: this preserve is made up.</p></header>
+<noscript><p style="padding:16px">This map needs JavaScript to draw the trails.</p></noscript>
+<main><div id="mapbox"><svg id="map" role="img" aria-label="Trail map. Every trail is also described in words below."></svg>
+<div class="tools"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall">Whole map</button><button id="hc" aria-pressed="false">High contrast</button><div id="pan" role="group" aria-label="Move the map" hidden><button data-m="-1,0" aria-label="Move left">←</button><button data-m="0,-1" aria-label="Move up">↑</button><button data-m="0,1" aria-label="Move down">↓</button><button data-m="1,0" aria-label="Move right">→</button></div></div></div>
+<aside><h2>Pick a trail</h2><div class="f" id="filters" role="group" aria-label="Show only"></div><p id="count" role="status"></p><div id="list"></div></aside></main>
+<section class="band det" id="det" aria-labelledby="tn"><div><h2 id="tn"></h2><dl id="facts"></dl></div><div><h3 style="margin-top:0">Ups and downs</h3><svg id="prof" role="img"></svg><h3>Directions</h3><ol id="dir"></ol></div></section>
+<footer class="band"><p>This page has no accounts or ads. Every trail on the map is also written out in words.</p><p>Sample by Kivanta Studio. <a href="/trail-maps/" target="_top">See the trail map service</a></p></footer>
+<script>{
+const $=i=>document.getElementById(i),MI=.00125,FT=MI*5280,NS='http://www.w3.org/2000/svg';
+const sy=x=>400+55*Math.sin(x/150)+.06*(x-500);
+const g=(x,y,a,b,h,s)=>h*Math.exp(-((x-a)**2+(y-b)**2)/(2*s*s));
+const H=(x,y)=>690-.045*x+.16*(Math.hypot(y-sy(x),40)-40)+g(x,y,300,170,150,120)+g(x,y,700,130,95,110)+g(x,y,560,640,80,120);
+const T=[
+{n:'Alder Creek Walk',tags:['easy','dogs'],loop:0,surf:'Packed gravel, one 60 ft boardwalk',dogs:'On a leash',p:[[800,560],[760,520],[700,497],[640,492],[570,480],[500,462],[430,462],[368,458]],d:['Start at the map board in the parking area and follow the orange markers west.','Keep going west, with the creek off to your right.','The trail ends at the beaver pond overlook. Return the same way.']},
+{n:'Hemlock Loop',tags:['loop','dogs'],loop:1,surf:'Dirt with roots',dogs:'On a leash',p:[[800,560],[740,590],[670,600],[610,640],[540,665],[470,630],[480,570],[550,540],[630,545],[710,540]],d:['From the parking area, take the blue markers left, away from the creek.','Climb gently through the hemlocks to the low hilltop.','Turn right at the stone wall and come back down to the parking area.']},
+{n:'North Rim Trail',tags:['loop'],loop:1,surf:'Dirt and rock',dogs:'Not allowed, ground-nesting birds',p:[[800,560],[815,470],[800,380],[770,280],[710,190],[620,170],[540,215],[545,300],[610,325],[690,322],[750,375],[775,460]],d:['Take the purple markers north and cross the first footbridge.','Climb to the open ledge on the rim.','Follow the markers down through the birches, and return over the second footbridge.']},
+{n:'Lookout Hill',walkIn:1,tags:[],loop:0,surf:'Dirt',dogs:'Not allowed, ground-nesting birds',p:[[545,300],[490,290],[430,265],[385,225],[340,215],[300,175]],d:['From the parking area, take the purple North Rim markers over the left footbridge and up through the birches.','Where the purple trail turns north, keep straight on and follow the striped markers uphill.','The trail ends at the lookout. Return the same way.']}];
+const smooth=(p,c)=>{const o=[],n=p.length,G=i=>c?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))];for(let i=0;i<(c?n:n-1);i++){const[a,b,d,e]=[G(i-1),G(i),G(i+1),G(i+2)];for(let k=0;k<12;k++){const t=k/12,f=j=>.5*(2*b[j]+(d[j]-a[j])*t+(2*a[j]-5*b[j]+4*d[j]-e[j])*t*t+(3*b[j]-a[j]-3*d[j]+e[j])*t**3);o.push([f(0),f(1)])}}o.push(c?p[0]:p[n-1]);return o};
+T.forEach((t,i)=>{t.q=smooth(t.p,t.loop);let s=0;// Lookout Hill is measured from the parking area, along the shorter side of the North Rim loop.
+const r=t.walkIn?[...T[2].q.slice(7*12).reverse(),...t.q.slice(1)]:t.q;t.e=r.map((a,k)=>{if(k)s+=Math.hypot(a[0]-r[k-1][0],a[1]-r[k-1][1]);return[s*MI,H(...a)]});const one=s*MI;let up=0,dn=0,st=0;t.e.forEach((a,k)=>{if(!k)return;const d=a[1]-t.e[k-1][1];d>0?up+=d:dn-=d});
+for(let a=0,b=0;b<t.e.length;b++){while((t.e[b][0]-t.e[a+1]?.[0])*5280>=200)a++;const r=(t.e[b][0]-t.e[a][0])*5280;if(r>=200)st=Math.max(st,Math.abs(t.e[b][1]-t.e[a][1])/r*100)}
+t.mi=t.loop?one:one*2;t.up=t.loop?up:up+dn;t.st=st;t.c=`var(--t${i})`;t.dash=['','14 7','7 6','22 10'][i];t.min=Math.round((t.mi/2*60+t.up/1000*30)/5)*5});
+const path=(q,z)=>'M'+q.map(a=>a.map(v=>v.toFixed(1)).join()).join('L')+(z?'Z':'');
+const contour=v=>{const S=12;let o='';for(let x=-60;x<1060;x+=S)for(let y=-60;y<780;y+=S){const c=[[x,y],[x+S,y],[x+S,y+S],[x,y+S]],h=c.map(a=>H(...a)-v),z=[];for(let k=0;k<4;k++){const m=(k+1)%4;if(h[k]<0!==h[m]<0){const t=h[k]/(h[k]-h[m]);z.push([c[k][0]+t*(c[m][0]-c[k][0]),c[k][1]+t*(c[m][1]-c[k][1])])}}for(let k=0;k+1<z.length;k+=2)o+=`M${z[k].map(n=>n.toFixed(1))}L${z[k+1].map(n=>n.toFixed(1))}`}return o};
+let C='';for(let v=620;v<960;v+=20)C+=`<path d="${contour(v)}" fill="none" stroke="var(--con)" stroke-width="${v%100?.8:1.8}"/>`;
+const cr=[];for(let x=-60;x<=1060;x+=10)cr.push([x,sy(x)]);
+const lab=(x,y,t,a='start',c='')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+$('map').innerHTML=`<rect x="-400" y="-400" width="1800" height="1600" fill="var(--land)"/><path d="M-60-60H600Q520 90 400 150T180 330T-60 350ZM420 780Q400 600 520 575T720 620T760 780Z" fill="var(--wood)"/>${C}<path d="${path(cr)}" fill="none" stroke="var(--water)" stroke-width="7"/><ellipse cx="318" cy="${sy(318)+4}" rx="52" ry="24" fill="var(--water)"/><g id="tr"></g><path d="M1060 640Q930 630 822 572" fill="none" stroke="var(--soft)" stroke-width="9"/><rect x="786" y="546" width="30" height="30" rx="5" fill="var(--head)"/><text x="801" y="568" text-anchor="middle" style="fill:#fff;stroke:none">P</text>${lab(826,552,'Parking')}${lab(300,sy(318)+46,'Beaver pond','middle')}${lab(300,152,'Lookout, '+Math.round(H(300,175))+' ft','middle')}${lab(700,155,'Open ledge','middle','minor')}${lab(560,sy(560)-14,'Alder Creek','middle')}${lab(828,sy(805)+34,'Footbridges','start','minor')}<g transform="translate(60 660)"><path d="M0 0H${.25/MI}M0-7V7M${.25/MI}-7V7" stroke="var(--ink)" stroke-width="3"/>${lab(0,-14,'0')}${lab(.25/MI,-14,'¼ mile','middle')}</g><g transform="translate(60 70)"><path d="M0 24L12-14 24 24 12 15Z" fill="var(--ink)"/>${lab(12,46,'N','middle')}</g>`;
+let sel=0,on=new Set,V=[0,0,1000,720];
+const view=()=>{$('map').setAttribute('viewBox',V.join(' '));$('map').style.touchAction=V[2]<1000?'pinch-zoom':'pan-y pinch-zoom';$('map').style.setProperty('--fs',Math.min(46,14*V[2]/($('map').clientWidth||900))+'px');$('map').style.setProperty('--hit',Math.max(26,24*V[2]/($('map').clientWidth||900)));$('pan').hidden=V[2]>=1000;$('map').classList.toggle('small',$('map').clientWidth<500);$('map').classList.toggle('far',V[2]>700)};
+const zoom=f=>{const w=Math.min(1000,Math.max(250,V[2]*f)),h=w*.72;V=[V[0]+(V[2]-w)/2,V[1]+(V[3]-h)/2,w,h];clamp()};
+const clamp=()=>{V[0]=Math.max(0,Math.min(1000-V[2],V[0]));V[1]=Math.max(0,Math.min(720-V[3],V[1]));view()};
+const F=[['easy','Easy'],['loop','Loops'],['dogs','Dogs welcome']];
+$('filters').innerHTML=F.map(f=>`<button id="f-${f[0]}" aria-pressed="false">${f[1]}</button>`).join('')+'<button id="clear" hidden>Show all trails</button>';
+const show=t=>[...on].every(k=>t.tags.includes(k));
+function draw(){const vis=T.filter(show);if(vis.length&&!show(T[sel]))sel=T.indexOf(vis[0]);
+$('clear').hidden=!on.size;$('det').hidden=!vis.length;$('count').textContent=vis.length?`Showing ${vis.length===T.length?'all '+T.length:vis.length+' of '+T.length} trails. Details below: ${T[sel].n}.`:'No trail matches all of these. Turn one off, or show all trails.';F.forEach(f=>$('f-'+f[0]).setAttribute('aria-pressed',on.has(f[0])));
+$('tr').innerHTML=T.map((t,i)=>i).sort((a,b)=>(a===sel)-(b===sel)).map(i=>{const t=T[i],s=i===sel&&show(t),d=path(t.q);return`<g data-i="${i}" style="${show(t)?'cursor:pointer':'pointer-events:none'}" opacity="${show(t)?1:.2}"><path d="${d}" fill="none" stroke="transparent" style="stroke-width:var(--hit,26)"/><path d="${d}" fill="none" class="${s?'':'offh'}" stroke="var(--halo)" stroke-width="${s?15:8}"/><path d="${d}" fill="none" class="${s?'':'off'}" stroke="${t.c}" stroke-width="${s?8:5}" stroke-dasharray="${t.dash}"/></g>`}).join('');
+$('list').innerHTML=T.map((t,i)=>show(t)?`<button data-i="${i}" id="t-${i}" aria-pressed="${i===sel}"><span class="sw" style="border-color:${t.c};border-top-style:${['solid','dashed','dotted','dashed'][i]}"></span><span>${t.n}<small>${t.loop?'Loop':'There and back'}, about ${t.min} min</small></span><span>${t.mi.toFixed(1)} mi</span></button>`:'').join('');
+const t=T[sel];$('tn').textContent=t.n;$('facts').innerHTML=[['Length',t.mi.toFixed(1)+(t.loop?' mile ':' miles ')+(t.loop?'loop':'there and back')+(t.walkIn?', from the parking area':'')],['Total climb',Math.round(t.up/5)*5+' ft'],['Steepest 200 ft',Math.round(t.st)+'% slope'],['Surface',t.surf],['Dogs',t.dogs]].map(a=>`<dt>${a[0]}</dt><dd>${a[1]}</dd>`).join('');
+$('dir').innerHTML=t.d.map(x=>`<li>${x}</li>`).join('');prof()}
+function prof(){const t=T[sel],w=$('prof').clientWidth;if(!w)return;const h=170,L=54,R=14,e=t.e,m=e.at(-1)[0],lo=Math.floor(Math.min(...e.map(a=>a[1]))/50)*50,hi=Math.ceil(Math.max(...e.map(a=>a[1]))/50)*50,X=v=>L+v/m*(w-L-R),Y=v=>140-(v-lo)/(hi-lo)*120,q=e.map(a=>[X(a[0]),Y(a[1])]);
+$('prof').setAttribute('aria-label',`${t.n} rises from ${Math.round(Math.min(...e.map(a=>a[1])))} to ${Math.round(Math.max(...e.map(a=>a[1])))} feet`);
+$('prof').innerHTML=`<path d="M${L} 20H${w-R}M${L} 140H${w-R}" stroke="var(--line)"/><path d="${path(q)}L${X(m)} 140L${L} 140Z" fill="${t.c}" opacity=".18"/><path d="${path(q)}" fill="none" stroke="${t.c}" stroke-width="3"/><g font-size="14"><text x="${L-6}" y="25" text-anchor="end">${hi} ft</text><text x="${L-6}" y="145" text-anchor="end">${lo} ft</text><text x="${L}" y="162">Start</text><text x="${w-R}" y="162" text-anchor="end">${m.toFixed(1)} mi${t.loop?'':' (one way)'}</text></g>`}
+const pick=e=>{const b=e.target.closest('[data-i]');if(b&&!moved){sel=+b.dataset.i;draw();if(b.id)$(b.id)?.focus()}};let moved=0,dr=null;
+$('list').onclick=e=>{moved=0;pick(e);if(e.detail&&e.target.closest('[data-i]')&&innerWidth<=820&&$('tn').getBoundingClientRect().bottom>innerHeight*.8)$('det').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};$('map').onclick=pick;
+$('filters').onclick=e=>{if(e.target.tagName!=='BUTTON')return;if(e.target.id==='clear'){on.clear();draw();$('f-easy').focus();return}const k=e.target.id.slice(2);on.has(k)?on.delete(k):on.add(k);draw()};
+$('map').onpointerdown=e=>{dr=[e.clientX,e.clientY,V[0],V[1]];moved=0};
+addEventListener('pointermove',e=>{if(!dr)return;const s=V[2]/$('map').clientWidth,x=e.clientX-dr[0],y=e.clientY-dr[1];if(Math.hypot(x,y)>5)moved=1;V[0]=dr[2]-x*s;V[1]=dr[3]-y*s;clamp()});
+for(const x of['pointerup','pointercancel'])addEventListener(x,()=>dr=null);
+$('zin').onclick=()=>zoom(.7);$('zout').onclick=()=>zoom(1/.7);$('zall').onclick=()=>{V=[0,0,1000,720];view()};
+$('pan').onclick=e=>{const m=e.target.dataset.m;if(!m)return;const[a,b]=m.split(',');V[0]+=a*V[2]/4;V[1]+=b*V[3]/4;clamp()};
+$('hc').onclick=e=>e.target.setAttribute('aria-pressed',document.body.classList.toggle('hc'));
+const ro=new ResizeObserver(()=>{prof();view()});ro.observe($('prof'));view();draw();
+}</script></body></html>
